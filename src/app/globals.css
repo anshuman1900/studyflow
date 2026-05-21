@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme inline {
+:root {
   --color-glass-bg: rgba(255, 255, 255, 0.05);
   --color-glass-border: rgba(255, 255, 255, 0.1);
   --color-glass-hover: rgba(255, 255, 255, 0.08);
@@ -16,6 +16,8 @@
   --color-text-primary: #f1f5f9;
   --color-text-secondary: #94a3b8;
   --color-text-muted: #64748b;
+  --bg-grid-opacity: 0.03;
+  --bg-glow-opacity: 0.08;
 }
 
 [data-theme="light"] {
@@ -34,6 +36,8 @@
   --color-text-primary: #0f172a;
   --color-text-secondary: #475569;
   --color-text-muted: #94a3b8;
+  --bg-grid-opacity: 0.05;
+  --bg-glow-opacity: 0.06;
 }
 
 * {
@@ -60,19 +64,19 @@ body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   overflow-x: hidden;
   transition: background-color 0.3s, color 0.3s;
+  background-image:
+    linear-gradient(rgba(99, 102, 241, var(--bg-grid-opacity)) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, var(--bg-grid-opacity)) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, var(--bg-glow-opacity)) 0%, transparent 60%);
+  background-size: 60px 60px, 60px 60px, 100% 100%;
 }
 
 .glass {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--color-glass-bg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--color-glass-border);
   border-radius: 16px;
-}
-
-[data-theme="light"] .glass {
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .glass-strong {
@@ -115,7 +119,7 @@ body {
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
+  background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary), var(--color-accent-tertiary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -160,25 +164,4 @@ body {
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
-}
-
-.bg-grid {
-  background-image:
-    linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-
-[data-theme="light"] .bg-grid {
-  background-image:
-    linear-gradient(rgba(79, 70, 229, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(79, 70, 229, 0.05) 1px, transparent 1px);
-}
-
-.bg-radial-glow {
-  background: radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 60%);
-}
-
-[data-theme="light"] .bg-radial-glow {
-  background: radial-gradient(ellipse at 50% 0%, rgba(79, 70, 229, 0.06) 0%, transparent 60%);
 }

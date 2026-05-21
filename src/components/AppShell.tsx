@@ -3,6 +3,8 @@
 import { motion } from 'framer-motion';
 import Sidebar from './Sidebar';
 import Header from './Header';
+import AIChatbot from './AIChatbot';
+import FloatingTimer from './FloatingTimer';
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
@@ -19,6 +21,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           {children}
         </motion.main>
       </div>
+      <FloatingTimer />
+      <AIChatbot />
     </div>
   );
 }
