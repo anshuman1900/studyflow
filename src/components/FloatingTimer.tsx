@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useStudyStore } from '@/store/useStudyStore';
-import { Play, Pause, Square, SkipForward, Maximize2, Minimize2, GripVertical } from 'lucide-react';
+import { Play, Pause, Square, SkipForward, Maximize2, Minimize2, GripVertical, ExternalLink } from 'lucide-react';
 
 export default function FloatingTimer() {
   const {
@@ -24,6 +24,7 @@ export default function FloatingTimer() {
   const [position, setPosition] = useState({ x: 20, y: 80 });
   const dragStartRef = useRef({ x: 0, y: 0, startX: 0, startY: 0 });
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const popupRef = useRef<Window | null>(null);
 
   useEffect(() => {
     if (pomodoroState === 'focus' && activeSession) {
@@ -81,6 +82,19 @@ export default function FloatingTimer() {
     };
   }, [isDragging, isExpanded]);
 
+  const openPopOut = () => {
+    if (popupRef.current && !popupRef.current.closed) {
+      popupRef.current.focus();
+      return;
+    }
+    const popup = window.open(
+      '/timer',
+      'studyflow-timer',
+      'width=360,height=480,top=100,right=100,menubar=no,toolbar=no,location=no,status=no,resizable=yes,always-on-top=yes'
+    );
+    popupRef.current = popup;
+  };
+
   if (!activeSession) return null;
 
   const stateColor = pomodoroState === 'focus' ? '#6366f1' : pomodoroState === 'shortBreak' ? '#34d399' : '#fbbf24';
@@ -110,6 +124,15 @@ export default function FloatingTimer() {
           <div className="w-2 h-2 rounded-full" style={{ backgroundColor: stateColor }} />
           <span className="text-xs font-medium text-text-secondary capitalize">{stateLabel}</span>
           <div className="flex-1" />
+          <motion.button
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={openPopOut}
+            className="text-text-muted hover:text-accent-primary transition-colors mr-1"
+            title="Pop out timer"
+          >
+            <ExternalLink className="w-4 h-4" />
+          </motion.button>
           <motion.button
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
